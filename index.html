@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TPGX Live — Digital PC Games & Live Stream Rewards</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #eef2f7;
+      --shadow-dark: #c5ceda;
+      --shadow-light: #ffffff;
+      --accent: #059669;
+      --accent-bright: #10b981;
+      --danger: #e11d48;
+      --text: #1b2230;
+      --muted: #64748b;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* White Neumorphism Utilities */
+    .neu-flat {
+      background: var(--surface);
+      box-shadow: 9px 9px 18px var(--shadow-dark), -9px -9px 18px var(--shadow-light);
+      border-radius: var(--radius-lg);
+    }
+
+    .neu-card {
+      background: var(--surface);
+      box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+      border-radius: var(--radius-lg);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .neu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 11px 11px 22px var(--shadow-dark), -11px -11px 22px var(--shadow-light);
+    }
+
+    .neu-inset {
+      background: var(--surface);
+      box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .neu-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .neu-btn:hover {
+      color: var(--accent);
+    }
+
+    .neu-btn:active {
+      box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+      transform: scale(0.98);
+    }
+
+    .neu-btn-accent {
+      color: var(--accent);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    .neu-btn-danger {
+      color: var(--danger);
+      border: 1px solid rgba(225, 29, 72, 0.22);
+    }
+
+    .neu-btn-sm {
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(238, 242, 247, 0.92);
+      backdrop-filter: blur(14px);
+      padding: 13px 24px;
+      box-shadow: 0 6px 16px rgba(197, 206, 218, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* TPGX Multi-Color Brand Logo matching screenshot */
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+    }
+
+    .tpgx-word {
+      font-size: 1.5rem;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+
+    .tpgx-t {
+      color: #ff2a2a;
+      text-shadow: 0 0 10px rgba(255, 42, 42, 0.25);
+    }
+
+    .tpgx-p {
+      color: #ff7b00;
+      text-shadow: 0 0 10px rgba(255, 123, 0, 0.25);
+    }
+
+    .tpgx-g {
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(15, 23, 42, 0.55), 0 0 10px rgba(255, 255, 255, 0.65);
+    }
+
+    .tpgx-x {
+      color: #16a34a;
+      text-shadow: 0 0 10px rgba(22, 163, 74, 0.28);
+    }
+
+    .live-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #dc2626;
+      background: #fee2e2;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-icon-btn {
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .social-icon-btn:hover {
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .social-icon-btn:active {
+      box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+    }
+
+    .social-icon-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .user-chip {
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    /* 3:4 Aspect Ratio Game Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 24px;
+    }
+
+    .game-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .poster-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+      background: #e2e8f0;
+    }
+
+    .poster-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .game-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .game-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .game-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .game-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 26px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .modal-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .auth-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 6px;
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      padding: 9px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      border: none;
+    }
+
+    .field input:focus {
+      box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light), 0 0 0 2px rgba(5, 150, 105, 0.25);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .alert-box {
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      margin-top: 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    .alert-success {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+
+    .alert-error {
+      background: #ffe4e6;
+      border: 1px solid #fda4af;
+      color: #9f1239;
+    }
+
+    /* Secret Admin Dashboard */
+    #adminDashboard {
+      display: none;
+      margin-top: 36px;
+      padding: 26px;
+    }
+
+    .admin-nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0 22px;
+    }
+
+    .toggle-card {
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toggle-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* White Neumorphic Toggle Switch */
+    .neu-switch {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      display: inline-block;
+    }
+
+    .neu-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .neu-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--surface);
+      box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .neu-slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+      border-radius: 50%;
+      background: #94a3b8;
+      box-shadow: 2px 2px 5px var(--shadow-dark);
+      transition: 0.25s;
+    }
+
+    .neu-switch input:checked + .neu-slider::before {
+      transform: translateX(24px);
+      background: var(--accent-bright);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
+    }
+
+    .admin-game-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      padding: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(100, 116, 139, 0.18);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 12px 14px; }
+      .tpgx-word { font-size: 1.28rem; }
+      .games-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .game-card { padding: 10px; }
+      .game-title { font-size: 0.92rem; }
+      .game-price { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand" id="brandSecretTrigger" title="TPGX Live">
+    <span class="tpgx-word">
+      <span class="tpgx-t">T</span><span class="tpgx-p">P</span><span class="tpgx-g">G</span><span class="tpgx-x">X</span>
+    </span>
+    <span class="live-tag">Live</span>
+  </div>
+
+  <div class="header-right">
+    <!-- Social Media Icons beside Redeem Code -->
+    <div class="header-socials" id="headerSocialIcons">
+      <a class="social-icon-btn" id="navTelegram" href="#" target="_blank" rel="noopener" title="Telegram" style="display:none;">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </a>
+      <a class="social-icon-btn" id="navYoutube" href="#" target="_blank" rel="noopener" title="YouTube" style="display:none;">
+        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a class="social-icon-btn" id="navInstagram" href="#" target="_blank" rel="noopener" title="Instagram" style="display:none;">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a class="social-icon-btn" id="navWhatsapp" href="#" target="_blank" rel="noopener" title="WhatsApp" style="display:none;">
+        <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12.012 2c-5.508 0-9.987 4.479-9.989 9.985-.001 1.76.459 3.478 1.333 4.992L2 22l5.233-1.373c1.459.796 3.101 1.215 4.773 1.216h.004c5.505 0 9.985-4.479 9.987-9.986.002-2.669-1.037-5.179-2.923-7.067A9.935 9.935 0 0 0 12.012 2z"/></svg>
+      </a>
+    </div>
+
+    <button class="neu-btn neu-btn-accent neu-btn-sm" id="openRedeemBtn">Redeem Code</button>
+
+    <div class="neu-inset user-chip" id="loggedUserChip">
+      <span id="loggedUsernameText">@user</span>
+      <button class="neu-btn neu-btn-danger neu-btn-sm" id="logoutBtn" style="padding:4px 9px; font-size:0.74rem;">Logout</button>
+    </div>
+
+    <button class="neu-btn neu-btn-sm" id="openAuthBtn">Sign In</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="section-header">
+    <div>
+      <h1>Featured PC Games</h1>
+      <p>Instant digital delivery via official Telegram support</p>
+    </div>
+  </div>
+
+  <div class="games-grid" id="gamesGrid"></div>
+
+  <!-- Secret Admin Dashboard (5 taps on TPGX Live) -->
+  <section class="neu-flat" id="adminDashboard">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h2 style="font-size:1.3rem;">TPGX Live — Admin Control Center</h2>
+        <p style="color:var(--muted); font-size:0.84rem;">Manage store catalog, stream reward codes, finale questions, and social links</p>
+      </div>
+      <button class="neu-btn neu-btn-sm" id="closeAdminBtn">Exit Admin</button>
+    </div>
+
+    <div class="admin-nav">
+      <button class="neu-btn neu-btn-accent neu-btn-sm" data-admin-tab="panelGames">Games Catalog</button>
+      <button class="neu-btn neu-btn-sm" data-admin-tab="panelCodes">Redeem & Finale</button>
+      <button class="neu-btn neu-btn-sm" data-admin-tab="panelSocials">Social Toggles</button>
+      <button class="neu-btn neu-btn-sm" data-admin-tab="panelWinners">Winners Rank</button>
+      <button class="neu-btn neu-btn-sm" data-admin-tab="panelUsers">Registered Users</button>
+    </div>
+
+    <!-- Admin Tab 1: Games Catalog -->
+    <div id="panelGames" class="admin-pane">
+      <div class="neu-inset" style="padding:18px; margin-bottom:20px;">
+        <div class="field">
+          <label>Game Title</label>
+          <input class="neu-inset" type="text" id="adminGameTitle" placeholder="e.g. Red Dead Redemption 2" />
+        </div>
+        <div class="field">
+          <label>Final Price</label>
+          <input class="neu-inset" type="text" id="adminGamePrice" placeholder="e.g. ₹599" />
+        </div>
+        <div class="field">
+          <label>3:4 Cover Artwork</label>
+          <input class="neu-inset" type="file" id="adminGameImage" accept="image/*" />
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="neu-btn neu-btn-accent neu-btn-sm" id="saveGameBtn">Add Game</button>
+          <button class="neu-btn neu-btn-sm" id="cancelGameEditBtn" style="display:none;">Cancel</button>
+        </div>
+      </div>
+      <div id="adminGamesList"></div>
+    </div>
+
+    <!-- Admin Tab 2: Redeem Code & Finale Toggle -->
+    <div id="panelCodes" class="admin-pane" style="display:none;">
+      <div class="toggle-card neu-inset">
+        <div class="field">
+          <label>Active 8-Digit Stream Code</label>
+          <input class="neu-inset" type="text" id="adminDailyCode" placeholder="e.g. 73910482" />
+        </div>
+      </div>
+
+      <div class="toggle-card neu-inset">
+        <div class="toggle-header">
+          <div>
+            <strong>Finale 3-Question Mode</strong>
+            <p style="font-size:0.8rem; color:var(--muted);">Enable only on game completion stream day</p>
+          </div>
+          <label class="neu-switch">
+            <input type="checkbox" id="adminFinaleSwitch" />
+            <span class="neu-slider"></span>
+          </label>
+        </div>
+
+        <div id="adminFinaleFields" style="margin-top:10px;">
+          <div class="field"><label>Question 1</label><input class="neu-inset" type="text" id="adminQ1" /></div>
+          <div class="field"><label>Correct Answer 1</label><input class="neu-inset" type="text" id="adminA1" /></div>
+          <div class="field"><label>Question 2</label><input class="neu-inset" type="text" id="adminQ2" /></div>
+          <div class="field"><label>Correct Answer 2</label><input class="neu-inset" type="text" id="adminA2" /></div>
+          <div class="field"><label>Question 3</label><input class="neu-inset" type="text" id="adminQ3" /></div>
+          <div class="field"><label>Correct Answer 3</label><input class="neu-inset" type="text" id="adminA3" /></div>
+        </div>
+      </div>
+
+      <button class="neu-btn neu-btn-accent neu-btn-sm" id="saveCodesBtn">Save Code & Finale Settings</button>
+    </div>
+
+    <!-- Admin Tab 3: Social Media Toggles -->
+    <div id="panelSocials" class="admin-pane" style="display:none;">
+      <div class="toggle-card neu-inset">
+        <div class="toggle-header">
+          <strong>Personal Telegram Username (Order Routing)</strong>
+        </div>
+        <input class="neu-inset" type="text" id="adminTgDm" placeholder="e.g. tpgx_official (without @)" style="padding:11px 14px; color:var(--text); border:none; outline:none;" />
+      </div>
+
+      <div class="toggle-card neu-inset">
+        <div class="toggle-header">
+          <strong>Telegram Channel Icon</strong>
+          <label class="neu-switch">
+            <input type="checkbox" id="toggleTgChannel" />
+            <span class="neu-slider"></span>
+          </label>
+        </div>
+        <input class="neu-inset" type="text" id="adminTgChannel" placeholder="https://t.me/yourchannel" style="padding:11px 14px; color:var(--text); border:none; outline:none;" />
+      </div>
+
+      <div class="toggle-card neu-inset">
+        <div class="toggle-header">
+          <strong>YouTube Channel Icon</strong>
+          <label class="neu-switch">
+            <input type="checkbox" id="toggleYoutube" />
+            <span class="neu-slider"></span>
+          </label>
+        </div>
+        <input class="neu-inset" type="text" id="adminYoutube" placeholder="https://youtube.com/@yourchannel" style="padding:11px 14px; color:var(--text); border:none; outline:none;" />
+      </div>
+
+      <div class="toggle-card neu-inset">
+        <div class="toggle-header">
+          <strong>Instagram Icon</strong>
+          <label class="neu-switch">
+            <input type="checkbox" id="toggleInstagram" />
+            <span class="neu-slider"></span>
+          </label>
+        </div>
+        <input class="neu-inset" type="text" id="adminInstagram" placeholder="https://instagram.com/yourhandle" style="padding:11px 14px; color:var(--text); border:none; outline:none;" />
+      </div>
+
+      <div class="toggle-card neu-inset">
+        <div class="toggle-header">
+          <strong>WhatsApp Icon</strong>
+          <label class="neu-switch">
+            <input type="checkbox" id="toggleWhatsapp" />
+            <span class="neu-slider"></span>
+          </label>
+        </div>
+        <input class="neu-inset" type="text" id="adminWhatsapp" placeholder="https://wa.me/919876543210" style="padding:11px 14px; color:var(--text); border:none; outline:none;" />
+      </div>
+
+      <button class="neu-btn neu-btn-accent neu-btn-sm" id="saveSocialsBtn">Save Social Configuration</button>
+    </div>
+
+    <!-- Admin Tab 4: Winners -->
+    <div id="panelWinners" class="admin-pane" style="display:none;">
+      <div class="neu-inset table-scroll">
+        <table>
+          <thead><tr><th>Rank</th><th>Telegram ID</th><th>Code</th><th>Mode</th><th>Timestamp</th></tr></thead>
+          <tbody id="adminWinnersBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Admin Tab 5: Registered Users -->
+    <div id="panelUsers" class="admin-pane" style="display:none;">
+      <div class="neu-inset table-scroll">
+        <table>
+          <thead><tr><th>#</th><th>Telegram ID</th><th>Registered At</th></tr></thead>
+          <tbody id="adminUsersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Sign In / Sign Up Modal -->
+<div class="modal-backdrop" id="authModal">
+  <div class="modal-box neu-flat">
+    <h2 class="modal-title" id="authModalTitle">Sign In to TPGX Live</h2>
+    <p class="modal-sub">Use your Telegram handle and password to access rewards and instant checkout.</p>
+
+    <div class="auth-switch neu-inset">
+      <button type="button" class="auth-tab active" id="tabSignInBtn">Sign In</button>
+      <button type="button" class="auth-tab" id="tabSignUpBtn">Sign Up</button>
+    </div>
+
+    <div class="field">
+      <label>Telegram Handle</label>
+      <input class="neu-inset" type="text" id="authHandleInput" placeholder="@username" autocomplete="username" />
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <input class="neu-inset" type="password" id="authPasswordInput" placeholder="Enter password" autocomplete="current-password" />
+    </div>
+
+    <div class="field" id="confirmPasswordField" style="display:none;">
+      <label>Confirm Password</label>
+      <input class="neu-inset" type="password" id="authConfirmInput" placeholder="Re-enter password" autocomplete="new-password" />
+    </div>
+
+    <div id="authFeedback"></div>
+
+    <div class="modal-actions">
+      <button class="neu-btn neu-btn-sm" onclick="closeModal('authModal')">Cancel</button>
+      <button class="neu-btn neu-btn-accent neu-btn-sm" id="authSubmitBtn">Sign In</button>
+    </div>
+  </div>
+</div>
+
+<!-- Redeem Code Modal -->
+<div class="modal-backdrop" id="redeemModal">
+  <div class="modal-box neu-flat">
+    <h2 class="modal-title">Redeem Stream Code</h2>
+    <p class="modal-sub">Enter the 8-digit code revealed during the live stream.</p>
+
+    <div class="field">
+      <label>8-Digit Reward Code</label>
+      <input class="neu-inset" type="text" id="redeemCodeInput" maxlength="8" placeholder="00000000" />
+    </div>
+
+    <div id="finaleQuestionsWrap" style="display:none;">
+      <div class="field"><label id="userQ1Label">Question 1</label><input class="neu-inset" type="text" id="userAns1" placeholder="Your answer" /></div>
+      <div class="field"><label id="userQ2Label">Question 2</label><input class="neu-inset" type="text" id="userAns2" placeholder="Your answer" /></div>
+      <div class="field"><label id="userQ3Label">Question 3</label><input class="neu-inset" type="text" id="userAns3" placeholder="Your answer" /></div>
+    </div>
+
+    <div id="redeemFeedback"></div>
+
+    <div class="modal-actions">
+      <button class="neu-btn neu-btn-sm" onclick="closeModal('redeemModal')">Close</button>
+      <button class="neu-btn neu-btn-accent neu-btn-sm" id="redeemSubmitBtn">Verify & Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Password Modal -->
+<div class="modal-backdrop" id="adminLockModal">
+  <div class="modal-box neu-flat">
+    <h2 class="modal-title">Admin Verification</h2>
+    <p class="modal-sub">Enter master password to unlock control center.</p>
+    <div class="field">
+      <label>Master Password</label>
+      <input class="neu-inset" type="password" id="adminMasterPassInput" placeholder="••••••••" />
+    </div>
+    <div id="adminLockFeedback"></div>
+    <div class="modal-actions">
+      <button class="neu-btn neu-btn-sm" onclick="closeModal('adminLockModal')">Cancel</button>
+      <button class="neu-btn neu-btn-accent neu-btn-sm" id="adminUnlockBtn">Unlock</button>
+    </div>
+  </div>
+</div>
+<script>
+  const SCRIPT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxQpXkY6p7aYzs_KWhFktR9XymEbZh58w2z1BW0w4Kgi1w2FOwL-wszltMp1yhCq73A4w/exec';
+  const SESSION_COOKIE_NAME = 'tpgx_session_handle';
+
+  const appState = {
+    handle: '',
+    authMode: 'signin',
+    pendingCallback: null,
+    adminPass: '',
+    editingGameId: null,
+    config: null,
+    tapCount: 0,
+    tapResetTimer: null
+  };
+
+  function setSessionCookie(value, days = 30) {
+    const expires = new Date(Date.now() + days * 864e5).toUTCString();
+    document.cookie = `${SESSION_COOKIE_NAME}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+  }
+
+  function getSessionCookie() {
+    const match = document.cookie.match(new RegExp('(?:^|; )' + SESSION_COOKIE_NAME + '=([^;]*)'));
+    return match ? decodeURIComponent(match[1]) : '';
+  }
+
+  function clearSessionCookie() {
+    document.cookie = `${SESSION_COOKIE_NAME}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
+  }
+
+  function saveSession(handle) {
+    const clean = normalizeHandle(handle);
+    appState.handle = clean;
+    localStorage.setItem('tpgx_user_handle', clean);
+    setSessionCookie(clean, 30);
+    renderAuthHeader();
+  }
+
+  function restoreSession() {
+    const fromStorage = localStorage.getItem('tpgx_user_handle') || '';
+    const fromCookie = getSessionCookie() || '';
+    const active = normalizeHandle(fromCookie || fromStorage);
+    if (active) {
+      appState.handle = active;
+      localStorage.setItem('tpgx_user_handle', active);
+      setSessionCookie(active, 30);
+    }
+    renderAuthHeader();
+  }
+
+  function logoutSession() {
+    appState.handle = '';
+    localStorage.removeItem('tpgx_user_handle');
+    clearSessionCookie();
+    renderAuthHeader();
+  }
+
+  function normalizeHandle(raw) {
+    let cleaned = String(raw || '').trim().replace(/\s+/g, '');
+    if (!cleaned) return '';
+    if (!cleaned.startsWith('@')) cleaned = '@' + cleaned;
+    return cleaned;
+  }
+
+  function renderAuthHeader() {
+    const chip = document.getElementById('loggedUserChip');
+    const textEl = document.getElementById('loggedUsernameText');
+    const signInBtn = document.getElementById('openAuthBtn');
+
+    if (appState.handle) {
+      textEl.textContent = appState.handle;
+      chip.style.display = 'inline-flex';
+      signInBtn.style.display = 'none';
+    } else {
+      chip.style.display = 'none';
+      signInBtn.style.display = 'inline-flex';
+    }
+  }
+
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+
+  function escapeText(str) {
+    return String(str || '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[char]));
+  }
+
+  function escapeAttr(str) {
+    return String(str || '').replace(/"/g, '&quot;');
+  }
+
+  async function requestGet(params) {
+    if (!SCRIPT_ENDPOINT.startsWith('http')) return null;
+    const query = new URLSearchParams(params).toString();
+    const response = await fetch(`${SCRIPT_ENDPOINT}?${query}`, { method: 'GET' });
+    return await response.json();
+  }
+
+  async function requestPost(payload) {
+    if (!SCRIPT_ENDPOINT.startsWith('http')) {
+      return { ok: false, message: 'Backend endpoint is not configured yet.' };
+    }
+    const response = await fetch(SCRIPT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    return await response.json();
+  }
+
+  async function bootStorefront() {
+    restoreSession();
+    const data = await requestGet({ action: 'bootstrap' });
+    if (data && data.ok) {
+      appState.config = data;
+      renderGameCatalog(data.games || []);
+      applyHeaderSocialIcons(data.socials || {});
+      configureFinaleModal(Boolean(data.finaleEnabled), data.questions || []);
+    } else {
+      renderGameCatalog([]);
+    }
+  }
+
+  function renderGameCatalog(games) {
+    const grid = document.getElementById('gamesGrid');
+    if (!games.length) {
+      grid.innerHTML = '<div class="neu-inset" style="padding:20px; color:var(--muted);">No games listed yet.</div>';
+      return;
+    }
+
+    grid.innerHTML = games.map(game => {
+      const encodedTitle = encodeURIComponent(game.title || '');
+      const encodedPrice = encodeURIComponent(game.price || '');
+      const imgSrc = game.image || '';
+      return `
+        <article class="neu-card game-card">
+          <div class="poster-frame">
+            ${imgSrc ? `<img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(game.title || 'PC Game')}" loading="lazy" />` : ''}
+          </div>
+          <div class="game-meta">
+            <div class="game-title">${escapeText(game.title || '')}</div>
+            <div class="game-bottom">
+              <span class="game-price">${escapeText(game.price || '')}</span>
+              <button
+                type="button"
+                class="neu-btn neu-btn-accent neu-btn-sm"
+                onclick="onBuyGameClick(decodeURIComponent('${encodedTitle}'), decodeURIComponent('${encodedPrice}'))"
+              >
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function applyHeaderSocialIcons(socials) {
+    const map = [
+      { key: 'telegramChannel', id: 'navTelegram' },
+      { key: 'youtube', id: 'navYoutube' },
+      { key: 'instagram', id: 'navInstagram' },
+      { key: 'whatsapp', id: 'navWhatsapp' }
+    ];
+
+    map.forEach(item => {
+      const el = document.getElementById(item.id);
+      if (!el) return;
+      const cfg = socials[item.key];
+      const enabled = cfg && cfg.enabled !== false && Boolean((cfg.url || '').trim());
+      if (enabled) {
+        el.href = cfg.url.trim();
+        el.style.display = 'inline-flex';
+      } else {
+        el.href = '#';
+        el.style.display = 'none';
+      }
+    });
+  }
+
+  function configureFinaleModal(isEnabled, questions) {
+    const wrap = document.getElementById('finaleQuestionsWrap');
+    if (isEnabled) {
+      wrap.style.display = 'block';
+      document.getElementById('userQ1Label').textContent = questions[0] || 'Question 1';
+      document.getElementById('userQ2Label').textContent = questions[1] || 'Question 2';
+      document.getElementById('userQ3Label').textContent = questions[2] || 'Question 3';
+    } else {
+      wrap.style.display = 'none';
+    }
+  }
+
+  function switchAuthTab(mode) {
+    appState.authMode = mode;
+    const signInTab = document.getElementById('tabSignInBtn');
+    const signUpTab = document.getElementById('tabSignUpBtn');
+    const confirmField = document.getElementById('confirmPasswordField');
+    const titleEl = document.getElementById('authModalTitle');
+    const submitBtn = document.getElementById('authSubmitBtn');
+    const passInput = document.getElementById('authPasswordInput');
+
+    document.getElementById('authFeedback').innerHTML = '';
+
+    if (mode === 'signup') {
+      signUpTab.classList.add('active');
+      signInTab.classList.remove('active');
+      confirmField.style.display = 'block';
+      titleEl.textContent = 'Create TPGX Live Account';
+      submitBtn.textContent = 'Sign Up';
+      passInput.setAttribute('autocomplete', 'new-password');
+    } else {
+      signInTab.classList.add('active');
+      signUpTab.classList.remove('active');
+      confirmField.style.display = 'none';
+      titleEl.textContent = 'Sign In to TPGX Live';
+      submitBtn.textContent = 'Sign In';
+      passInput.setAttribute('autocomplete', 'current-password');
+    }
+  }
+
+  function requireAuth(callback) {
+    if (appState.handle) {
+      callback();
+      return;
+    }
+    appState.pendingCallback = callback;
+    switchAuthTab('signin');
+    document.getElementById('authHandleInput').value = '';
+    document.getElementById('authPasswordInput').value = '';
+    document.getElementById('authConfirmInput').value = '';
+    openModal('authModal');
+  }
+
+  window.onBuyGameClick = function(title, price) {
+    requireAuth(() => launchTelegramOrder(title, price));
+  };
+
+  function launchTelegramOrder(title, price) {
+    const dmRaw = (appState.config && appState.config.socials && appState.config.socials.telegramDm) || '';
+    const dmUser = String(dmRaw).replace(/^@/, '').trim();
+    if (!dmUser) {
+      alert('Telegram support handle is not configured yet.');
+      return;
+    }
+    const text = `Hello TPGX Live! I want to buy ${title} priced at ${price}. My Telegram: ${appState.handle}`;
+    const url = `https://t.me/${encodeURIComponent(dmUser)}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener');
+  }
+
+  document.getElementById('openAuthBtn').addEventListener('click', () => {
+    appState.pendingCallback = null;
+    switchAuthTab('signin');
+    document.getElementById('authHandleInput').value = '';
+    document.getElementById('authPasswordInput').value = '';
+    document.getElementById('authConfirmInput').value = '';
+    openModal('authModal');
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', logoutSession);
+  document.getElementById('tabSignInBtn').addEventListener('click', () => switchAuthTab('signin'));
+  document.getElementById('tabSignUpBtn').addEventListener('click', () => switchAuthTab('signup'));
+
+  document.getElementById('authSubmitBtn').addEventListener('click', async () => {
+    const handle = normalizeHandle(document.getElementById('authHandleInput').value);
+    const password = document.getElementById('authPasswordInput').value;
+    const confirmPass = document.getElementById('authConfirmInput').value;
+    const feedback = document.getElementById('authFeedback');
+
+    if (!handle || handle.length < 2) {
+      feedback.innerHTML = '<div class="alert-box alert-error">Enter a valid Telegram handle such as @username.</div>';
+      return;
+    }
+    if (!password || password.length < 4) {
+      feedback.innerHTML = '<div class="alert-box alert-error">Password must be at least 4 characters.</div>';
+      return;
+    }
+    if (appState.authMode === 'signup' && password !== confirmPass) {
+      feedback.innerHTML = '<div class="alert-box alert-error">Passwords do not match.</div>';
+      return;
+    }
+
+    const actionName = appState.authMode === 'signup' ? 'signup' : 'signin';
+    const res = await requestPost({ action: actionName, username: handle, password });
+
+    if (res && res.ok) {
+      saveSession(res.username || handle);
+      closeModal('authModal');
+      if (typeof appState.pendingCallback === 'function') {
+        const nextFn = appState.pendingCallback;
+        appState.pendingCallback = null;
+        nextFn();
+      }
+    } else {
+      feedback.innerHTML = `<div class="alert-box alert-error">${escapeText((res && res.message) || 'Authentication failed.')}</div>`;
+    }
+  });
+
+  document.getElementById('openRedeemBtn').addEventListener('click', () => {
+    requireAuth(() => {
+      document.getElementById('redeemCodeInput').value = '';
+      document.getElementById('userAns1').value = '';
+      document.getElementById('userAns2').value = '';
+      document.getElementById('userAns3').value = '';
+      document.getElementById('redeemFeedback').innerHTML = '';
+      openModal('redeemModal');
+    });
+  });
+
+  document.getElementById('redeemSubmitBtn').addEventListener('click', async () => {
+    const code = document.getElementById('redeemCodeInput').value.trim();
+    const ans1 = document.getElementById('userAns1').value.trim();
+    const ans2 = document.getElementById('userAns2').value.trim();
+    const ans3 = document.getElementById('userAns3').value.trim();
+    const feedback = document.getElementById('redeemFeedback');
+
+    if (!code) {
+      feedback.innerHTML = '<div class="alert-box alert-error">Please enter the 8-digit stream code.</div>';
+      return;
+    }
+
+    const res = await requestPost({
+      action: 'redeem',
+      username: appState.handle,
+      code,
+      answers: [ans1, ans2, ans3]
+    });
+
+    if (res && res.ok && res.valid) {
+      const channelBtn = res.telegramChannel
+        ? `<div style="margin-top:12px;"><a class="neu-btn neu-btn-accent neu-btn-sm" href="${escapeAttr(res.telegramChannel)}" target="_blank" rel="noopener">Join Official Telegram Channel</a></div>`
+        : '';
+      feedback.innerHTML = `<div class="alert-box alert-success">${escapeText(res.message || 'Code verified! You are in the winner queue.')}${channelBtn}</div>`;
+    } else {
+      feedback.innerHTML = `<div class="alert-box alert-error">${escapeText((res && res.message) || 'Invalid code.')}</div>`;
+    }
+  });
+
+  // 5-Tap Secret Trigger on "TPGX Live" Brand Title
+  document.getElementById('brandSecretTrigger').addEventListener('click', () => {
+    appState.tapCount += 1;
+    clearTimeout(appState.tapResetTimer);
+    appState.tapResetTimer = setTimeout(() => {
+      appState.tapCount = 0;
+    }, 1500);
+
+    if (appState.tapCount >= 5) {
+      appState.tapCount = 0;
+      document.getElementById('adminMasterPassInput').value = '';
+      document.getElementById('adminLockFeedback').innerHTML = '';
+      openModal('adminLockModal');
+    }
+  });
+
+  document.getElementById('adminUnlockBtn').addEventListener('click', async () => {
+    const pass = document.getElementById('adminMasterPassInput').value;
+    const fb = document.getElementById('adminLockFeedback');
+    const data = await requestGet({ action: 'adminFetch', pass });
+
+    if (data && data.ok) {
+      appState.adminPass = pass;
+      closeModal('adminLockModal');
+      renderAdminDashboard(data);
+      const panel = document.getElementById('adminDashboard');
+      panel.style.display = 'block';
+      panel.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      fb.innerHTML = '<div class="alert-box alert-error">Incorrect admin password.</div>';
+    }
+  });
+
+  document.getElementById('closeAdminBtn').addEventListener('click', () => {
+    document.getElementById('adminDashboard').style.display = 'none';
+  });
+
+  document.querySelectorAll('.admin-nav .neu-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.admin-nav .neu-btn').forEach(b => b.classList.remove('neu-btn-accent'));
+      btn.classList.add('neu-btn-accent');
+
+      document.querySelectorAll('.admin-pane').forEach(pane => {
+        pane.style.display = 'none';
+      });
+      const target = document.getElementById(btn.dataset.adminTab);
+      if (target) target.style.display = 'block';
+    });
+  });
+
+  function renderAdminDashboard(data) {
+    const s = data.settings || {};
+    const soc = data.socials || {};
+
+    document.getElementById('adminDailyCode').value = s.dailyCode || '';
+    document.getElementById('adminFinaleSwitch').checked = Boolean(s.finaleEnabled);
+    document.getElementById('adminQ1').value = s.q1 || '';
+    document.getElementById('adminA1').value = s.a1 || '';
+    document.getElementById('adminQ2').value = s.q2 || '';
+    document.getElementById('adminA2').value = s.a2 || '';
+    document.getElementById('adminQ3').value = s.q3 || '';
+    document.getElementById('adminA3').value = s.a3 || '';
+
+    document.getElementById('adminTgDm').value = soc.telegramDm || '';
+    document.getElementById('toggleTgChannel').checked = Boolean(soc.telegramChannel && soc.telegramChannel.enabled);
+    document.getElementById('adminTgChannel').value = (soc.telegramChannel && soc.telegramChannel.url) || '';
+    document.getElementById('toggleYoutube').checked = Boolean(soc.youtube && soc.youtube.enabled);
+    document.getElementById('adminYoutube').value = (soc.youtube && soc.youtube.url) || '';
+    document.getElementById('toggleInstagram').checked = Boolean(soc.instagram && soc.instagram.enabled);
+    document.getElementById('adminInstagram').value = (soc.instagram && soc.instagram.url) || '';
+    document.getElementById('toggleWhatsapp').checked = Boolean(soc.whatsapp && soc.whatsapp.enabled);
+    document.getElementById('adminWhatsapp').value = (soc.whatsapp && soc.whatsapp.url) || '';
+
+    renderAdminGamesList(data.games || []);
+
+    document.getElementById('adminWinnersBody').innerHTML = (data.winners || []).map(w => `
+      <tr>
+        <td>${escapeText(w.rank)}</td>
+        <td>${escapeText(w.username)}</td>
+        <td>${escapeText(w.code)}</td>
+        <td>${escapeText(w.mode)}</td>
+        <td>${escapeText(w.timestamp)}</td>
+      </tr>
+    `).join('');
+
+    document.getElementById('adminUsersBody').innerHTML = (data.users || []).map(u => `
+      <tr>
+        <td>${escapeText(u.index)}</td>
+        <td>${escapeText(u.username)}</td>
+        <td>${escapeText(u.createdAt)}</td>
+      </tr>
+    `).join('');
+  }
+
+  function renderAdminGamesList(games) {
+    const listEl = document.getElementById('adminGamesList');
+    if (!games.length) {
+      listEl.innerHTML = '<p style="color:var(--muted); font-size:0.86rem;">No games in catalog.</p>';
+      return;
+    }
+    listEl.innerHTML = games.map(g => `
+      <div class="neu-inset admin-game-item">
+        <div>
+          <strong>${escapeText(g.title)}</strong>
+          <span style="color:var(--accent); font-weight:700; margin-left:10px;">${escapeText(g.price)}</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="neu-btn neu-btn-sm" onclick="beginEditGame('${escapeAttr(g.id)}')">Edit</button>
+          <button type="button" class="neu-btn neu-btn-danger neu-btn-sm" onclick="deleteGameItem('${escapeAttr(g.id)}')">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  window.beginEditGame = function(id) {
+    const games = (appState.config && appState.config.games) || [];
+    const target = games.find(item => String(item.id) === String(id));
+    if (!target) return;
+    appState.editingGameId = target.id;
+    document.getElementById('adminGameTitle').value = target.title || '';
+    document.getElementById('adminGamePrice').value = target.price || '';
+    document.getElementById('adminGameImage').value = '';
+    document.getElementById('saveGameBtn').textContent = 'Update Game';
+    document.getElementById('cancelGameEditBtn').style.display = 'inline-flex';
+  };
+
+  function resetGameEditor() {
+    appState.editingGameId = null;
+    document.getElementById('adminGameTitle').value = '';
+    document.getElementById('adminGamePrice').value = '';
+    document.getElementById('adminGameImage').value = '';
+    document.getElementById('saveGameBtn').textContent = 'Add Game';
+    document.getElementById('cancelGameEditBtn').style.display = 'none';
+  }
+
+  document.getElementById('cancelGameEditBtn').addEventListener('click', resetGameEditor);
+
+  function compressImageFile(file, maxWidth = 480, quality = 0.72) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const ratio = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * ratio));
+          canvas.height = Math.max(1, Math.round(img.height * ratio));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById('saveGameBtn').addEventListener('click', async () => {
+    const title = document.getElementById('adminGameTitle').value.trim();
+    const price = document.getElementById('adminGamePrice').value.trim();
+    const fileInput = document.getElementById('adminGameImage');
+
+    if (!title || !price) {
+      alert('Game title and price are required.');
+      return;
+    }
+
+    let compressedBase64 = '';
+    if (fileInput.files && fileInput.files[0]) {
+      compressedBase64 = await compressImageFile(fileInput.files[0]);
+    }
+
+    const action = appState.editingGameId ? 'updateGame' : 'createGame';
+    const gamePayload = appState.editingGameId
+      ? { id: appState.editingGameId, title, price, image: compressedBase64 }
+      : { title, price, image: compressedBase64 };
+
+    await requestPost({ action, password: appState.adminPass, game: gamePayload });
+    resetGameEditor();
+    await syncAllViews();
+  });
+
+  window.deleteGameItem = async function(id) {
+    if (!confirm('Delete this game from the store?')) return;
+    await requestPost({ action: 'deleteGame', password: appState.adminPass, id });
+    await syncAllViews();
+  };
+
+  document.getElementById('saveCodesBtn').addEventListener('click', async () => {
+    await requestPost({
+      action: 'saveGiveawayConfig',
+      password: appState.adminPass,
+      config: {
+        dailyCode: document.getElementById('adminDailyCode').value.trim(),
+        finaleEnabled: document.getElementById('adminFinaleSwitch').checked,
+        q1: document.getElementById('adminQ1').value.trim(),
+        a1: document.getElementById('adminA1').value.trim(),
+        q2: document.getElementById('adminQ2').value.trim(),
+        a2: document.getElementById('adminA2').value.trim(),
+        q3: document.getElementById('adminQ3').value.trim(),
+        a3: document.getElementById('adminA3').value.trim()
+      }
+    });
+    alert('Reward code and finale settings saved.');
+    await syncAllViews();
+  });
+
+  document.getElementById('saveSocialsBtn').addEventListener('click', async () => {
+    await requestPost({
+      action: 'saveSocialConfig',
+      password: appState.adminPass,
+      socials: {
+        telegramDm: document.getElementById('adminTgDm').value.trim().replace(/^@/, ''),
+        telegramChannel: {
+          enabled: document.getElementById('toggleTgChannel').checked,
+          url: document.getElementById('adminTgChannel').value.trim()
+        },
+        youtube: {
+          enabled: document.getElementById('toggleYoutube').checked,
+          url: document.getElementById('adminYoutube').value.trim()
+        },
+        instagram: {
+          enabled: document.getElementById('toggleInstagram').checked,
+          url: document.getElementById('adminInstagram').value.trim()
+        },
+        whatsapp: {
+          enabled: document.getElementById('toggleWhatsapp').checked,
+          url: document.getElementById('adminWhatsapp').value.trim()
+        }
+      }
+    });
+    alert('Social links and toggles updated.');
+    await syncAllViews();
+  });
+
+  async function syncAllViews() {
+    await bootStorefront();
+    if (appState.adminPass) {
+      const adminRes = await requestGet({ action: 'adminFetch', pass: appState.adminPass });
+      if (adminRes && adminRes.ok) renderAdminDashboard(adminRes);
+    }
+  }
+
+  bootStorefront();
+</script>
+</body>
+</html>

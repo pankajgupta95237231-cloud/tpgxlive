@@ -1065,14 +1065,9 @@
   };
 
   function launchTelegramOrder(title, price) {
-    const dmRaw = (appState.config && appState.config.socials && appState.config.socials.telegramDm) || '';
-    const dmUser = String(dmRaw).replace(/^@/, '').trim();
-    if (!dmUser) {
-      alert('Telegram support handle is not configured yet.');
-      return;
-    }
+    const dmUser = 'tpgxlive0';
     const text = `Hello TPGX Live! I want to buy ${title} priced at ${price}. My Telegram: ${appState.handle}`;
-    const url = `https://t.me/tpgxlive0${encodeURIComponent(dmUser)}?text=${encodeURIComponent(text)}`;
+    const url = `https://t.me/${dmUser}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener');
   }
 
